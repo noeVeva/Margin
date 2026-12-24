@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Margin is a quiet space to read PDFs and make sense of the words that matter.">
+  <title>Margin — A quieter way to read</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v14m0-14C8.8 3.3 5.4 3.3 2.5 4.5v14C5.4 17.3 8.8 17.3 12 20c3.2-2.7 6.6-2.7 9.5-1.5v-14C18.6 3.3 15.2 3.3 12 6Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 2.5 12 9l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L8 9l2-6.5ZM19 13v7m-3.5-3.5h7"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 7V4h3m10 0h3v3M4 17v3h3m13-3v3h-3m-6-13h2m-1 0v10m-1 0h2M8 12h2m4 0h2"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="m3 19 6-14 6 14m-10-4h8m2.5-3c3-1.7 5.5-.4 5.5 2v5m0-4.5h-2c-4 0-3.5 4.5-.6 4.5 1.1 0 2-.4 2.6-1.2"/></symbol>
+    <symbol id="i-lines" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="branding" href="/" aria-label="Margin home"><span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span>Margin<span class="brand-period">.</span></a>
+      <div class="top-actions">
+        <button type="button" class="privacy-link" id="privacy-open" aria-label="Privacy"><svg class="icon"><use href="#i-lock"/></svg><span>Privacy</span></button>
+        <label class="button primary" for="pdf-input" id="open-label"><svg class="icon"><use href="#i-upload"/></svg>Open PDF</label>
+        <input id="pdf-input" class="visually-hidden file-input" type="file" accept=".pdf,application/pdf" aria-label="Open PDF">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="app-heading">
+      <div class="eyebrow"><span></span> THE READING ROOM</div>
+      <h1 id="app-heading">Read between <em>the lines.</em></h1>
+      <p>Open a PDF, highlight what interests you, and find clarity without losing your place.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="reader card" aria-label="PDF reader">
+        <div class="reader-head">
+          <span class="file-glyph tile"><svg class="icon"><use href="#i-file"/></svg></span>
+          <div class="file-copy"><p id="file-name">The Quiet Work of City Trees.pdf</p><p id="file-meta" class="file-meta">Sample document</p></div>
+          <button class="subtle-button" id="sample-open" type="button" hidden>Open sample</button>
+          <span id="file-badge" class="badge sample-badge">SAMPLE</span>
+        </div>
+        <div class="reader-tools" aria-label="Page and zoom controls">
+          <div class="control-group">
+            <button class="icon-button" id="prev" aria-label="Previous page" title="Previous page" disabled><svg class="icon"><use href="#i-left"/></svg></button>
+            <span class="page-label" id="page-label" aria-live="polite">— / —</span>
+            <button class="icon-button" id="next" aria-label="Next page" title="Next page" disabled><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="control-group">
+            <button class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out" disabled><svg class="icon"><use href="#i-minus"/></svg></button>
+            <span class="zoom-label" id="zoom-label">100%</span>
+            <button class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in" disabled><svg class="icon"><use href="#i-plus"/></svg></button>
+            <span class="toolbar-separator"></span>
+            <button class="icon-button" id="zoom-fit" aria-label="Fit to width" title="Fit to width" disabled><svg class="icon"><use href="#i-fit"/></svg></button>
+          </div>
+        </div>
+        <div id="reader-message" class="reader-message" role="status" hidden></div>
+        <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Scrollable PDF page" aria-busy="true">
+          <div class="sheet-holder" id="sheet-holder"></div>
+          <div class="viewer-state" id="viewer-state" role="status"><span class="spinner" aria-hidden="true"></span>Opening the sample PDF…</div>
+          <div class="drop-overlay" id="drop-overlay" hidden><div><svg class="icon"><use href="#i-upload"/></svg><strong>Drop your PDF here</strong><span>Up to 50 MB · opened on this device</span></div></div>
+        </div>
+        <div class="reader-foot"><svg class="icon"><use href="#i-info"/></svg><span>Select text on the page, or drop a PDF here to open it.</span></div>
+      </section>
+
+      <aside class="sidebar" aria-label="Reading tools" id="reading-tools">
+        <section class="card companion" aria-labelledby="companion-title">
+          <div class="companion-head">
+            <span class="tile spark-tile"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <div class="companion-label"><h2 id="companion-title" tabindex="-1">Reading companion</h2><p>Notes in the margin</p></div>
+            <span id="mode" class="badge mode-badge">LOCAL MODE</span>
+          </div>
+          <div class="assist-body" id="assist-output" role="status" aria-live="polite" aria-atomic="true">
+            <div class="assist-empty"><span class="empty-glyph"><svg class="icon"><use href="#i-select"/></svg></span><h3>Make a selection</h3><p>Double-click a word for its meaning and synonyms, or highlight a passage for a quick summary.</p></div>
+          </div>
+          <div class="demo" id="demo-tools">
+            <h3>TRY IT ON THE SAMPLE</h3>
+            <button type="button" class="demo-button" id="demo-word" disabled><span class="tile demo-tile"><svg class="icon"><use href="#i-type"/></svg></span><span>Look up <strong>“canopy”</strong></span><svg class="icon demo-arrow"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="demo-button" id="demo-passage" disabled><span class="tile demo-tile"><svg class="icon"><use href="#i-lines"/></svg></span><span>Summarize a paragraph</span><svg class="icon demo-arrow"><use href="#i-arrow"/></svg></button>
+          </div>
+        </section>
+        <section class="card privacy-card" aria-labelledby="local-title">
+          <svg class="icon shield"><use href="#i-shield"/></svg>
+          <div class="local-copy">
+            <h2 id="local-title">Your PDF stays on this device</h2>
+            <p id="ai-note">Local mode offers sample definitions and extracts key sentences without AI.</p>
+            <label class="switch-label"><input id="gemini-toggle" type="checkbox" role="switch" aria-describedby="ai-note" disabled><span class="switch-track" aria-hidden="true"></span><span>Use Gemini for selections</span></label>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer"><span><strong>Margin.</strong> A quieter way to read.</span><button type="button" class="privacy-link" id="privacy-footer">Privacy &amp; AI <svg class="icon"><use href="#i-arrow"/></svg></button></footer>
+  </main>
+  <button type="button" class="button primary mobile-result" id="mobile-result" hidden>Reading note <svg class="icon"><use href="#i-down"/></svg></button>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-top"><span class="tile spark-tile"><svg class="icon"><use href="#i-shield"/></svg></span><button id="privacy-close" class="icon-button" type="button" aria-label="Close privacy notice"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <h2 id="privacy-title">Privacy &amp; AI</h2>
+    <p><strong>Your PDF is rendered in your browser.</strong> The file and its name are never sent to the server or to Google.</p>
+    <p>If you turn on Gemini, Margin sends the selected text and, for a word, a short nearby excerpt to Google. Google’s free tier may use submitted text to improve its products. Leave AI off for anything sensitive.</p>
+    <p>Without AI, the sample word has an included definition. Passage summaries are excerpts chosen from your selection, not AI paraphrases.</p>
+  </dialog>
+  <noscript><p class="noscript">Margin needs JavaScript to display PDFs and read selections.</p></noscript>
+</body>
+</html>

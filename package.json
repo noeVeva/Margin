@@ -1,0 +1,26 @@
+{
+  "name": "margin-pdf-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "npm": ">=9"
+  },
+  "description": "A local PDF reader with contextual reading assistance.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "demo:build": "node scripts/generate-demo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.57.0"
+  }
+}
